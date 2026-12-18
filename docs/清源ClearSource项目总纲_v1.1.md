@@ -1,7 +1,7 @@
 # 清源 ClearSource 项目总纲 v1.1
 
 > 修订说明：本版根据对 v1.0 的 15 条评审意见重写。v1.0 的模块清单与流水线保留，但**风险排序、范围、安全模型、回滚承诺、验收口径**以本版为准。
-> 文中用「已实现 / 部分实现 / 设计待建」标注真实状态，不把规划写成既有能力。代码已演进到 `1.4.0`（见 [CHANGELOG](../CHANGELOG.md)），§3/§13/§14 中的“27 项单测”为 1.0.0 时点数据，当前为 48 项（含安全/兼容/清理回滚/能力探测测试）。
+> 文中用「已实现 / 部分实现 / 设计待建」标注真实状态，不把规划写成既有能力。代码已演进到 `1.4.0`（见 [CHANGELOG](../CHANGELOG.md)），§13/§14 中的测试与冒烟数据以当前版本为准。
 
 ---
 
@@ -223,7 +223,8 @@ cs uninstall:
 
 若未来加入服务停止/禁用：
 1. `ChangeServiceConfig` 将 `START` 设为 `DISABLED`；
-2. 清空 failure actions / 恢复动作；3. 停止服务；
+2. 清空 failure actions / 恢复动作；
+3. 停止服务；
 4. 记录重启后状态并检测是否被守护进程/更新器重新注册；
 5. 所有步骤进 Vault 事务（导出服务的注册表键），失败可恢复。
 
@@ -323,7 +324,7 @@ v1.0 中"自动重装的流氓加速器 → 连根拔"改写为："移除并展�
 - Revo Uninstaller 手册：https://www.revouninstaller.com/online-manual/
 - Sysinternals Autoruns：https://learn.microsoft.com/en-us/sysinternals/downloads/autoruns
 - WizTree 官方说明：https://diskanalyzer.com/about
-- DriverStore Explorer（RAPR）：https://www ghacks.net/2018/01/31/driverstore-explorer-manage-the-windows-driverstore/
+- DriverStore Explorer（RAPR）：https://www.ghacks.net/2018/01/31/driverstore-explorer-manage-the-windows-driverstore/
 - Microsoft Learn：Restart Manager：https://learn.microsoft.com/en-us/windows/win32/rstmgr/restart-manager-portal
 - Microsoft Learn：MoveFileExW：https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw
 - Microsoft Learn：Run from Driver Store：https://learn.microsoft.com/en-us/windows-hardware/drivers/develop/run-from-driver-store
