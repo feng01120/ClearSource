@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "match": {"display_name": ["7-Zip"], "publisher": ["Igor Pavlov"], "exe_names": ["7zFM.exe", "7zG.exe"]},
+      "locations": {
+        "paths": ["%ProgramFiles%\\7-Zip"],
+        "registry": ["HKLM\\Software\\7-Zip", "HKCU\\Software\\7-Zip"],
+        "services": [], "tasks": [], "firewall_rule_names": []
+      },
+      "notes": "7-Zip 的官方卸载器通常能清干净；规则用于孤儿残留核对。"
+    },
+    {
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "match": {"display_name": ["Notepad++"], "publisher": ["Don Ho"], "exe_names": ["notepad++.exe"]},
+      "locations": {
+        "paths": ["%ProgramFiles%\\Notepad++", "%ProgramFiles(x86)%\\Notepad++", "%LOCALAPPDATA%\\Notepad++"],
+        "registry": ["HKLM\\Software\\Notepad++", "HKCU\\Software\\Notepad++"],
+        "services": [], "tasks": [], "firewall_rule_names": []
+      },
+      "notes": "规则用于核对卸载后残留目录与设置键。"
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "match": {"display_name": ["VLC media player"], "publisher": ["VideoLAN"], "exe_names": ["vlc.exe"]},
+      "locations": {
+        "paths": ["%ProgramFiles%\\VideoLAN\\VLC", "%ProgramFiles(x86)%\\VideoLAN\\VLC"],
+        "registry": ["HKLM\\Software\\VideoLAN\\VLC", "HKCU\\Software\\VideoLAN\\VLC"],
+        "services": [], "tasks": [], "firewall_rule_names": []
+      },
+      "notes": "共享 VideoLAN 目录里若有其他软件，清源会按共享路径保护规则避免误删。"
+    },
+    {
+      "id": "demo-downloader",
+      "name": "Demo Downloader（规则示例）",
+      "match": {"display_name": ["Demo Downloader", "Demo 加速器"], "publisher": ["Demo Inc."], "exe_names": ["demo_dl.exe", "demo_updater.exe"]},
+      "locations": {
+        "paths": ["%ProgramFiles%\\Demo Downloader", "%ProgramData%\\Demo Downloader", "%LOCALAPPDATA%\\Demo Downloader"],
+        "registry": ["HKLM\\Software\\Demo", "HKCU\\Software\\Demo", "HKLM\\Software\\WOW6432Node\\Demo"],
+        "services": ["DemoUpdaterSvc"], "tasks": ["\\Demo\\Updater"], "firewall_rule_names": ["Demo Downloader"]
+      },
+      "notes": "用于测试与文档示范；实际不存在该软件。"
+    }
+  ]
+}
