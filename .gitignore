@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+
+# Build artifacts & local outputs
+dist/
+out/
+*.zip
+
+# Local data (vault / reports / logs live in %LOCALAPPDATA%\ClearSource, never here)
+rules/user/*.json
+!rules/user/.keep
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

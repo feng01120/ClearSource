@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearsource"
+version = "1.4.0"
+description = "清源 ClearSource — Windows 深度体检与顽固软件清除工作台"
+requires-python = ">=3.11"
+dependencies = ["psutil>=5.9"]
+
+[project.scripts]
+cs = "clearsource.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["clearsource*"]
